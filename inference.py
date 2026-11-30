@@ -22,6 +22,7 @@ def get_args():
     parser.add_argument("--device", type=str, default="cuda",choices=["cuda", "cpu", "mps"])
     parser.add_argument("--ensemble", action="store_true", default=False, help="Whether to use model ensembling (5-fold default)")
     parser.add_argument("--resize", action="store_true", default=False, help="Whether to resize input images to 1024x1024 (recommended for best performance)")
+    parser.add_argument("--save_probs", action="store_true", default=False, help="Whether to save class probabilities as .npy files (default False)")
     return parser.parse_args()
 
 
@@ -197,6 +198,12 @@ def main():
     output_dir = pathlib.Path(args.output_dir) / model_name #e.g., data/segmentations/OCULARNet/
     os.makedirs(output_dir, exist_ok=True)
 
+    if args.save_probs:
+        #prob folder is data/probabilities/dataset_name/model_name/; dataset_name is the name of the input folder (e.g., GAVE2_final)
+        dataset_name = pathlib.Path(args.input_dir).name
+        prob_output_dir = pathlib.Path("data/probabilities/") / dataset_name / model_name
+        os.makedirs(prob_output_dir, exist_ok=True)
+
     print(f"* Found {len(image_paths)} images")
 
     #Inference loop
@@ -214,9 +221,13 @@ def main():
             #Postprocess
             pred_rgb = postprocess_prediction(pred)
 
-            #Save
-            save_path = pathlib.Path(output_dir) / img_path.name
+            #Save as .png
+            save_path = pathlib.Path(output_dir) / img_path.name.replace(img_path.suffix, ".png")
             Image.fromarray(pred_rgb).save(save_path)
+
+            if args.save_probs:
+                prob_save_path = prob_output_dir / img_path.name.replace(img_path.suffix, ".npy")
+                np.save(prob_save_path, prob[0])
 
     print("Done.")
 

@@ -3,3 +3,13 @@ data/
 utils/lunetv2_odc.onnx
 *.onnx
 .DS_Store
+
+# local-only OD inference script (not for commit)
+inference_od.py
+inference_od_dataset.py
+inference_av_dataset.py
+
+# caches and SLURM logs
+__pycache__/
+*.pyc
+*.out
