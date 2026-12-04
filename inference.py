@@ -7,16 +7,16 @@ from PIL import Image
 from tqdm import tqdm
 from utils.get_model import get_model
 
-#python inference.py --input_dir data/images/ --output_dir data/segmentations/ --weights pretrained_weights/OCULARNet.pth
+#python inference.py --input_dir data/images/ --output_dir data/segmentations/ --weights pretrained_weights/OCULAR-Net/OCULAR-Net.pth --resize
 
 def get_args():
     
-    parser = argparse.ArgumentParser("OCULARNet Inference")
+    parser = argparse.ArgumentParser("OCULAR-Net Inference")
     parser.add_argument("--input_dir", type=str, default="data/images/", help="Folder with input images",)
     parser.add_argument("--output_dir", type=str, default="data/segmentations/",help="Folder to save predictions")
-    parser.add_argument("--weights", type=str, default="pretrained_weights/OCULARNet/OCULARNet.pth", 
-                        help="Path to pretrained weights. If OCULARNet-nano ensemble, specify the path to the first fold weights, e.g." \
-                        "pretrained_weights/OCULARNet-nano/nano_f1.pth",)
+    parser.add_argument("--weights", type=str, default="pretrained_weights/OCULAR-Net/OCULAR-Net.pth", 
+                        help="Path to pretrained weights. If OCULAR-Net-nano ensemble, specify the path to the first fold weights, e.g." \
+                        "pretrained_weights/OCULAR-Net-nano/nano_f1.pth",)
     parser.add_argument("--model_name", type=str, default="base_unet_repvgg_b3", help="Model architecture to use")
     parser.add_argument("--im_size", type=int, nargs=2,default=[1024, 1024])
     parser.add_argument("--device", type=str, default="cuda",choices=["cuda", "cpu", "mps"])
@@ -194,8 +194,8 @@ def main():
 
     #Make sure segmentation output folder exists
     weights_path = pathlib.Path(args.weights)   
-    model_name = weights_path.parent.name #e.g., OCULARNet; OCULARNet-nano
-    output_dir = pathlib.Path(args.output_dir) / model_name #e.g., data/segmentations/OCULARNet/
+    model_name = weights_path.parent.name #e.g., OCULAR-Net; OCULAR-Net-nano
+    output_dir = pathlib.Path(args.output_dir) / model_name #e.g., data/segmentations/OCULAR-Net/
     os.makedirs(output_dir, exist_ok=True)
 
     if args.save_probs:

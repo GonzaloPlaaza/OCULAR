@@ -1,6 +1,6 @@
 # OCULAR: Open-source Collection of Unified Large-scale Artery-vein Retinae
 
-OCULAR provides a harmonized large-scale dataset of retinal artery-vein (A/V) annotations and **OCULARNet**, a model trained to prioritize clinically relevant vascular biomarkers over pixel-wise overlap.  
+OCULAR provides a harmonized large-scale dataset of retinal artery-vein (A/V) annotations and **OCULAR-Net**, a model trained to prioritize clinically relevant vascular biomarkers over pixel-wise overlap.  
 
 ## Table of Contents
 - [Dataset](#dataset)  
@@ -80,27 +80,25 @@ PY: Paraguay, FR: France, ES: Spain, NAf: North Africa, BR: Brazil, CR: Croatia,
 
 ## Pre-trained Models
 
-### OCULARNet
+### OCULAR-Net
 
-Download the OCULARNet pre-trained weights from Hugging Face:
+Download the OCULAR-Net pre-trained weights from Hugging Face:
 
 ```bash
-wget https://huggingface.co/Anon-User-Retina/OCULARNet/resolve/main/OCULARNet.pth
+wget -P pretrained_weights/OCULAR-Net https://huggingface.co/GonzaloPlaaza/OCULAR-Net/resolve/main/OCULAR-Net.pth
 ```
 
 - Model: `base_unet_repvgg_b3`
 - Classes: background, artery, vein, crossings
 
-### OCULARNet-nano (5-fold Ensemble)
+### OCULAR-Net-nano (5-fold Ensemble)
 
-Download the OCULARNet-nano ensemble weights from Hugging Face:
+Download the OCULAR-Net-nano ensemble weights from Hugging Face:
 
 ```bash
-wget https://huggingface.co/Anon-User-Retina/OCULARNet-nano/resolve/main/nano_f1.pth
-wget https://huggingface.co/Anon-User-Retina/OCULARNet-nano/resolve/main/nano_f2.pth
-wget https://huggingface.co/Anon-User-Retina/OCULARNet-nano/resolve/main/nano_f3.pth
-wget https://huggingface.co/Anon-User-Retina/OCULARNet-nano/resolve/main/nano_f4.pth
-wget https://huggingface.co/Anon-User-Retina/OCULARNet-nano/resolve/main/nano_f5.pth
+for f in 1 2 3 4 5; do
+  wget -P pretrained_weights/OCULAR-Net-nano https://huggingface.co/GonzaloPlaaza/OCULAR-Net-nano/resolve/main/nano_f$f.pth
+done
 ```
 
 - Model: `base_unet_repvgg_a0`
@@ -123,14 +121,14 @@ pip install -r requirements.txt
 
 - **Model weights** should be placed in:
 
-  **OCULARNet**
+  **OCULAR-Net**
   ```text
-    pretrained_weights/OCULARNet/OCULARNet.pth
+    pretrained_weights/OCULAR-Net/OCULAR-Net.pth
   ```
   
-  **OCULARNet-nano (5-fold ensemble)**
+  **OCULAR-Net-nano (5-fold ensemble)**
   ```text
-    pretrained_weights/OCULARNet-nano/
+    pretrained_weights/OCULAR-Net-nano/
     ├── nano_f1.pth
     ├── nano_f2.pth
     ├── nano_f3.pth
@@ -138,24 +136,27 @@ pip install -r requirements.txt
     └── nano_f5.pth
   ```
 
-- **Run inference** with the full OCULARNet model:
+- **Run inference** with the full OCULAR-Net model:
 
 ```bash
   python inference.py \
       --input_dir data/images \
       --output_dir segmentations/ \
-      --weights pretrained_weights/OCULARNet/OCULARNet.pth \
+      --weights pretrained_weights/OCULAR-Net/OCULAR-Net.pth \
+      --resize \
       --device cuda
 ```
 
-- **Run inference** with the OCULARNet-nano ensemble:
+- **Run inference** with the OCULAR-Net-nano ensemble:
 
 ```bash
   python inference.py \
       --input_dir data/images \
       --output_dir segmentations/ \
-      --weights pretrained_weights/OCULARNet-nano/nano_f1.pth \
+      --weights pretrained_weights/OCULAR-Net-nano/nano_f1.pth \
+      --model_name base_unet_repvgg_a0 \
       --ensemble \
+      --resize \
       --device cuda
 ```
 
@@ -305,7 +306,7 @@ python vessel_refinement.py refine \
 
 ## Citation
 
-If you use OCULAR or OCULARNet in your work, please cite:
+If you use OCULAR or OCULAR-Net in your work, please cite:
 
 ```bash
 @inproceedings{OCULAR2026,
