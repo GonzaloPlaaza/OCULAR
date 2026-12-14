@@ -1,4 +1,8 @@
-#### CODE EXTRACTED FROM https://pvbm.readthedocs.io/en/latest/DiscSegmenter.html
+# Portions of this file are adapted from PVBM (Python Vasculature Biomarker toolbox)
+# https://github.com/aim-lab/PVBM
+# Copyright (c) 2023 AIMLab. Licensed under the MIT License;
+# see licenses/PVBM_LICENSE for the full license text.
+# Original source: PVBM/DiscSegmenter.py
 
 import os
 import requests

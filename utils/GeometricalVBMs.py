@@ -1,3 +1,9 @@
+# Portions of this file are adapted from PVBM (Python Vasculature Biomarker toolbox)
+# https://github.com/aim-lab/PVBM
+# Copyright (c) 2023 AIMLab. Licensed under the MIT License;
+# see licenses/PVBM_LICENSE for the full license text.
+# Original source: PVBM/GeometryAnalysis.py
+
 import numpy as np
 from skimage.morphology import skeletonize
 from scipy.signal import convolve2d
