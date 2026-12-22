@@ -13,3 +13,6 @@ inference_av_dataset.py
 __pycache__/
 *.pyc
 *.out
+
+# local Hugging Face staging
+hf/

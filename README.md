@@ -2,6 +2,8 @@
 
 OCULAR provides a harmonized large-scale dataset of retinal artery-vein (A/V) annotations and **OCULAR-Net**, a model trained to prioritize clinically relevant vascular biomarkers over pixel-wise overlap.  
 
+**Paper:** [Beyond Dice: Clinically Meaningful Large-Scale Retinal Artery/Vein Segmentation](https://papers.miccai.org/miccai-2026-sat/paper/OMIA_030.pdf) (MICCAI 2026 Workshops, OMIA)
+
 ## Table of Contents
 - [Dataset](#dataset)  
 - [Pre-trained Model](#pre-trained-models)  
@@ -24,7 +26,7 @@ Each block below corresponds to these splits.
 
 *Figure 1. Illustrative retinal fundus images highlighting distribution shifts across datasets. **Left:** in-distribution (ID, green) examples from HRF, LES-AV, INSPIRE, and DRIVE used for model development. **Right:** representative out-of-distribution (OoD) images from near-OoD (TREND-AV, IOSTAR-AV, and MBRSET; yellow) and far-OoD (AV-WIDE, RAVIR; red) datasets showcasing substantial variability in imaging conditions, brightness, resolution, and field-of-view.*
 
-Below, we provide links to the original datasets (*Download Dataset*). We also release processed field-of-view (FOV) masks (original resolution) and optic disc annotations (after cropping to FOV and resizing to 1024x1024) whenever the original dataset did not provide them (*Download OD-FOV*). Leuven-Haifa, MBRSET, RAVIR and UNAF images are cropped to the FOV, so we don't provide masks either. 
+Below, we provide links to the original datasets (*Download Dataset*). We also release processed field-of-view (FOV) masks (original resolution) and optic disc annotations (after cropping to the FOV and resizing so that the longer side is 1024 px, preserving the aspect ratio) whenever the original dataset did not provide them (*Download OD-FOV*). All of these are hosted in our Hugging Face dataset, [GonzaloPlaaza/OCULAR](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR). Leuven-Haifa, MBRSET, RAVIR and UNAF images are cropped to the FOV, so we don't provide masks either. 
 
 ---
 
@@ -32,20 +34,20 @@ Below, we provide links to the original datasets (*Download Dataset*). We also r
 
 | Dataset | N | Center | FOV | Resolution (px) | Region | Pathologies | Download Dataset | Download OD-FOV |
 |--------|---|--------|-----|----------------|--------|-------------| ----------- | -------- |
-| AVRDB | 100 | M,D | 45° | 1000×1054 | PK | HR | [[Link]](https://www.researchgate.net/publication/319165214_AVRDB_Annotated_Dataset_for_Vessel_Segmentation_and_Calculation_of_Arteriovenous_Ratio) | [[Link]](https://drive.google.com/drive/folders/1pAuM8KGVZFWE35e0VF-HXUHxsVv14qiR?usp=drive_link)
-| DRIVE | 40 | M | 45° | 584×565 | NL | DR | [[Link]](https://www.kaggle.com/datasets/andrewmvd/drive-digital-retinal-images-for-vessel-extraction) | [[Link]](https://drive.google.com/drive/folders/1IAJVZvx36Gxd-zY1H0RzbREOIV5jE8Yf?usp=drive_link)
-| ENRICH | 111 | M,D | 45° | 1958×2196 | BE | -- | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://drive.google.com/drive/folders/12dSfWLPkDavscX6YDOj5T2MUDH60xKJz?usp=drive_link)
-| FIVES-AV | 75 | M | 45° | 1444×1444 | CN | -- | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://drive.google.com/drive/folders/1kWVsiLnJFULJugtEcSfNg5H9tD29aOHJ?usp=drive_link)
-| Fundus-AVSeg | 100 | M | 45° | 1280×1280 | CN | -- | [[Link]](https://figshare.com/projects/Fundus-AVSeg_A_Fundus_Image_Dataset_for_AI-based_Artery-Vein_Vessel_Segmentation/229986) | [[Link]](https://drive.google.com/drive/folders/1EtX0-GT1YL3TnOgaqB1XqqWV2J1PHUxs?usp=sharing)
+| AVRDB | 100 | M,D | 45° | 1000×1054 | PK | HR | [[Link]](https://www.researchgate.net/publication/319165214_AVRDB_Annotated_Dataset_for_Vessel_Segmentation_and_Calculation_of_Arteriovenous_Ratio) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/AVRDB)
+| DRIVE | 40 | M | 45° | 584×565 | NL | DR | [[Link]](https://www.kaggle.com/datasets/andrewmvd/drive-digital-retinal-images-for-vessel-extraction) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/DRIVE)
+| ENRICH | 111 | M,D | 45° | 1958×2196 | BE | -- | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/ENRICH)
+| FIVES-AV | 75 | M | 45° | 1444×1444 | CN | -- | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/FIVES-AV)
+| Fundus-AVSeg | 100 | M | 45° | 1280×1280 | CN | -- | [[Link]](https://figshare.com/projects/Fundus-AVSeg_A_Fundus_Image_Dataset_for_AI-based_Artery-Vein_Vessel_Segmentation/229986) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/Fundus-AVSeg)
 | GAVE | 50 | M | 45° | 1536×1024 | CN | -- |[[Link]](https://zenodo.org/records/15081506) | --
-| GRAPE | 81 | M,D | 50° | 1444×1444 | CN | G | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://drive.google.com/drive/folders/1WkSvGANC2sJ2GMM21ksZwoPK_9d4vJqN?usp=sharing)
-| HRF | 45 | M | 45° | 3504×2336 | DE | DR,G | [[Link]](https://www5.cs.fau.de/research/data/fundus-images/) | [[Link]](https://drive.google.com/drive/folders/1qKmhGe2GAQbGy6jbDwjTnYVs3_gd_s29?usp=sharing)
-| INSPIRE | 15 | D | 30° | 1444×1444 | US | POAG | [[Link]](https://eye.medicine.uiowa.edu/inspire-datasets) | [[Link]](https://drive.google.com/drive/folders/190G5aEG0jtR0F8dvlJ89NOpArRQXVlHz?usp=sharing)
-| LES-AV | 22 | D | 30° | 1620×1444 | BE | G | [[Link]](https://figshare.com/articles/dataset/LES-AV_dataset/11857698) | [[Link]](https://drive.google.com/drive/folders/1Jp8EHj-dMsvm3TqOxGJXbtfePTSCXkX6?usp=sharing)
+| GRAPE | 86 | M,D | 50° | 1444×1444 | CN | G | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/GRAPE)
+| HRF | 45 | M | 45° | 3504×2336 | DE | DR,G | [[Link]](https://www5.cs.fau.de/research/data/fundus-images/) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/HRF)
+| INSPIRE | 15 | D | 30° | 1444×1444 | US | POAG | [[Link]](https://eye.medicine.uiowa.edu/inspire-datasets) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/INSPIRE)
+| LES-AV | 22 | D | 30° | 1620×1444 | BE | G | [[Link]](https://figshare.com/articles/dataset/LES-AV_dataset/11857698) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/LES-AV)
 | Leuven-Haifa | 240 | D | 30° | 1444×1444 | BE | G | [[Link]](https://rdr.kuleuven.be/dataset.xhtml?persistentId=doi:10.48804/Z7SHGO) | --
-| MAGREBHIA | 69 | M,D | 30° | 1444×1444 | NAf | G |[[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://drive.google.com/drive/folders/13KEYxEdoZJxsuX5v6PNy798357tGcBbq?usp=sharing)
-| MESSIDOR-AV | 66 | M | 45° | 1444×1444 | FR | DR | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://drive.google.com/drive/folders/19oXwqQ5zHSzzGQHb10mH44iKFhnKhIrU?usp=sharing)
-| PAPILA | 78 | D | 30° | 1444×1444 | ES | G | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://drive.google.com/drive/folders/13CH7O2qGY4hmRf9wHw92bBt0tXks66DX?usp=sharing)
+| MAGREBHIA | 69 | M,D | 30° | 1444×1444 | NAf | G |[[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/MAGREBHIA)
+| MESSIDOR-AV | 66 | M | 45° | 1444×1444 | FR | DR | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/MESSIDOR-AV)
+| PAPILA | 78 | D | 30° | 1444×1444 | ES | G | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/PAPILA)
 
 ---
 
@@ -53,8 +55,8 @@ Below, we provide links to the original datasets (*Download Dataset*). We also r
 
 | Dataset | N | Center | FOV | Resolution (px) | Region | Pathologies | Download Dataset | Download OD-FOV |
 |--------|---|--------|-----|----------------|--------|-------------| ----------- | -------- |
-| DualModal | 30 | M | 45° | 1024×1024 | CN | H | [[Link]](https://ieee-dataport.org/documents/dualmodal2019-dataset#files) | [[Link]](https://drive.google.com/drive/folders/19LOoFHlihdUcKpfhZ54uolqG2r_EXER4?usp=sharing) |
-| UNAF | 15 | D | 45° | 1444×1444 | PY | DR | [[Link]](https://pvbm.readthedocs.io/en/latest/index.html#artery-veins-blood-vessel-segmentation-datasets) | [[Link]](https://drive.google.com/drive/folders/10cKE-qjRRJ3giyzMUAaev1u3CEkf5kWu?usp=sharing) |
+| DualModal | 30 | M | 45° | 1024×1024 | CN | H | [[Link]](https://ieee-dataport.org/documents/dualmodal2019-dataset#files) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/DualModal) |
+| UNAF | 15 | D | 45° | 1444×1444 | PY | DR | [[Link]](https://pvbm.readthedocs.io/en/latest/index.html#artery-veins-blood-vessel-segmentation-datasets) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/UNAF) |
 
 ---
 
@@ -62,11 +64,11 @@ Below, we provide links to the original datasets (*Download Dataset*). We also r
 
 | Dataset | N | Center | FOV | Resolution (px) | Region | Pathologies | Download Dataset | Download OD-FOV |
 |--------|---|--------|-----|----------------|--------|-------------| ----------- | -------- |
-| AV-WIDE | 26 | M | 200° | 829×1531 | US | AMD | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://drive.google.com/drive/folders/18dT8ATsgpJXR-NGRcRUF3owGvbLm_2xs?usp=sharing)
-| IOSTAR-AV | 30 | M,D | 45° | 1024×1024 | NL | -- | [[Link]](https://www.retinacheck.org/download-iostar-retinal-vessel-segmentation-dataset) | [[Link]](https://drive.google.com/drive/folders/1n15NhE6ZB8NGve1fHxTYsxl5t7v0B-A1?usp=sharing)
-| MBRSET | 30 | M | 30° | 1444×1444 | BR | DR | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://drive.google.com/drive/folders/13OlYGy_LLW0TCsnu9XfOFsqzOZRDoguj?usp=sharing)
-| RAVIR | 36 | D | 30° | 768×768 | US | DR,HR |[[Link]](https://ravirdataset.github.io/data/) | [[Link]](https://drive.google.com/drive/folders/17JBfOPTyHz5A3e4IdmrSu5siWqRJz6bX?usp=sharing)
-| TREND-AV | 48 | M | 45° | 1444×1444 | ME | H | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://drive.google.com/drive/folders/1HXWfSHnAWyxZAySROx9KDmEfjeMHOwts?usp=sharing)
+| AV-WIDE | 26 | M | 200° | 829×1531 | US | AMD | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/AV-WIDE)
+| IOSTAR-AV | 30 | M,D | 45° | 1024×1024 | NL | -- | [[Link]](https://www.retinacheck.org/download-iostar-retinal-vessel-segmentation-dataset) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/IOSTAR-AV)
+| MBRSET | 30 | M | 30° | 1444×1444 | BR | DR | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/MBRSET)
+| RAVIR | 23 | D | 30° | 768×768 | US | DR,HR |[[Link]](https://ravirdataset.github.io/data/) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/RAVIR)
+| TREND-AV | 48 | M | 45° | 1444×1444 | ME | H | [[Link]](https://huggingface.co/datasets/JonathanFhima/REYIA) | [[Link]](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/TREND-AV)
 
 **Abbreviations:**  
 M: macula-centered, D: optic disc-centered  
@@ -238,22 +240,22 @@ python extract_zones.py --data_root /path/to/data \
 
 ### Datasets
 
-Upon paper publication, we will release artery-vein segmentations extracted with OCULAR and semi-automatically refined using ground-truth binary vessel annotations for the following open-source datasets (1,591 images):
+Artery-vein segmentations extracted with OCULAR and semi-automatically refined using ground-truth binary vessel annotations are available on Hugging Face at [GonzaloPlaaza/OCULAR](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR) for the following open-source datasets (1,542 images). FIVES annotations are being released in stages: 400 of its 800 images are available now. Each dataset folder also contains the FOV masks and a `crop_padding.csv` file, and `preprocess.py` maps the annotations to and from the original images.
 
 | Dataset | N | Center | FOV | Resolution (px) | Region | Pathologies | **A/V Annotations** | Dataset Download |
 |--------|---|--------|-----|----------------|--------|-------------|----------------| --------|
-| ARIA | 143 | M | 50° | 576x768 | UK | DR, AMD | [Link](https://drive.google.com/drive/folders/1VnjsKo7SCTfC7t4N7wBhGz9qf2KprC3s?usp=sharing) | [[Link]](https://www.researchgate.net/post/How_can_I_find_the_ARIA_Automatic_Retinal_Image_Analysis_Dataset) |
-| CHASE_DB1 | 28 | D | 30° | 1280x960 | UK | H | [Link](https://drive.google.com/drive/folders/1jPAG5RtM_bwzvYWlwGnHWCdUdYBEShr-?usp=sharing) | [[Link]](https://www.kaggle.com/datasets/rashasarhanalharthi/chase-db1) |
-| DR HAGIS | 40 | M | 45° | [1880x2816], [1944x2896], [2136x3216], [2304x3456], [3168x4752] | UK | G, DR, AMD, HR | [Link](https://drive.google.com/drive/folders/1roUlNMqy5oGpfq53p6W17AIHcEXyPrk9?usp=sharing) | [[Link]](https://zenodo.org/records/10847157) |
-| DRiDB | 50 | M | 45° | 576×720 | CR | DR | [Link](https://drive.google.com/drive/folders/1QL7H_jVmFdTszZWGSpVUS2H2lqmvxya_?usp=sharing) | [[Link]](https://ipg.fer.hr/ipg/resources/image_database) |
-| FIVES | 800 | M | 50° | 2048×2048 | CN | DR, POAG, AMD |  | [[Link]](https://figshare.com/articles/figure/FIVES_A_Fundus_Image_Dataset_for_AI-based_Vessel_Segmentation/19688169) |
-| FOVEA | 80 | M | 45° | [1080x1920], [1934x1960] | UK | -- | [Link](https://drive.google.com/drive/folders/1WFu9ot_uC0vJvh-YpFvJBS5_L--z8aNQ?usp=sharing) | [[Link]](https://github.com/rvimlab/FOVEA) |
-| IDRiD | 81 | M | 50° | 2848x4288 | IN | DR |  | [[Link]](https://www.kaggle.com/datasets/aaryapatel98/indian-diabetic-retinopathy-image-dataset) |
-| MESSIDOR-MAPLES-DR | 198 | M | 30° | 1444×1444 | FR | DR, ME |  | [[Link]](https://github.com/LIV4D/MAPLES-DR) |
-| ORVS | 49 | D | 30° | 1444×1444 | CAN | -- | [Link](https://drive.google.com/drive/folders/1FvxSUEn-Md_0pWhN2QTxIKCEJX9eqx1L?usp=sharing) | [[Link]](https://github.com/openmedlab/Awesome-Medical-Dataset/blob/main/resources/ORVS.md) |
-| STARE | 18 | M | 35° | 605×700 | US | POAG |  | [[Link]](https://cecas.clemson.edu/~ahoover/stare/) |
-| TREND | 72 | M | 45° | 2560×1960 | BE | G |  | [[Link]](https://zenodo.org/records/4521044) |
-| VEVIO | 32 | M | 30° | 640x480 + mosaics | US | -- | [Link](https://drive.google.com/drive/folders/1b0ntI6mkpC9VQgcgp5R9ZThmc-e_gsTX?usp=sharing)  | [[Link]](https://people.duke.edu/~sf59/Estrada_BOE_2012.htm) |
+| ARIA | 143 | M | 50° | 576x768 | UK | DR, AMD | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/ARIA) | [[Link]](https://www.researchgate.net/post/How_can_I_find_the_ARIA_Automatic_Retinal_Image_Analysis_Dataset) |
+| CHASE_DB1 | 28 | D | 30° | 1280x960 | UK | H | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/CHASE_DB1) | [[Link]](https://www.kaggle.com/datasets/rashasarhanalharthi/chase-db1) |
+| DR HAGIS | 40 | M | 45° | [1880x2816], [1944x2896], [2136x3216], [2304x3456], [3168x4752] | UK | G, DR, AMD, HR | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/DR_HAGIS) | [[Link]](https://zenodo.org/records/10847157) |
+| DRiDB | 50 | M | 45° | 576×720 | CR | DR | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/DRiDB) | [[Link]](https://ipg.fer.hr/ipg/resources/image_database) |
+| FIVES | 800 | M | 50° | 2048×2048 | CN | DR, POAG, AMD | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/FIVES) | [[Link]](https://figshare.com/articles/figure/FIVES_A_Fundus_Image_Dataset_for_AI-based_Vessel_Segmentation/19688169) |
+| FOVEA | 80 | M | 45° | [1080x1920], [1934x1960] | UK | -- | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/FOVEA) | [[Link]](https://github.com/rvimlab/FOVEA) |
+| IDRiD | 81 | M | 50° | 2848x4288 | IN | DR | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/IDRiD) | [[Link]](https://www.kaggle.com/datasets/aaryapatel98/indian-diabetic-retinopathy-image-dataset) |
+| MESSIDOR-MAPLES-DR | 187 | M | 30° | 1444×1444 | FR | DR, ME | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/MESSIDOR-MAPLES-DR) | [[Link]](https://github.com/LIV4D/MAPLES-DR) |
+| ORVS | 49 | D | 30° | 1444×1444 | CAN | -- | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/ORVS) | [[Link]](https://github.com/openmedlab/Awesome-Medical-Dataset/blob/main/resources/ORVS.md) |
+| STARE | 18 | M | 35° | 605×700 | US | POAG | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/STARE) | [[Link]](https://cecas.clemson.edu/~ahoover/stare/) |
+| TREND | 34 | M | 45° | 2560×1960 | BE | G | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/TREND) | [[Link]](https://zenodo.org/records/4521044) |
+| VEVIO | 32 | M | 30° | 640x480 + mosaics | US | -- | [Link](https://huggingface.co/datasets/GonzaloPlaaza/OCULAR/tree/main/VEVIO)  | [[Link]](https://people.duke.edu/~sf59/Estrada_BOE_2012.htm) |
 
 ### Semi-Automatic Refinement Procedure
 
@@ -369,13 +371,17 @@ BibTeX for all references: [references.bib](references.bib).
 
 ## Citation
 
-If you use OCULAR or OCULAR-Net in your work, please cite:
+If you use OCULAR or OCULAR-Net in your work, please cite our [paper](https://papers.miccai.org/miccai-2026-sat/paper/OMIA_030.pdf):
 
-```bash
-@inproceedings{OCULAR2026,
-  title={Beyond Dice: Clinically Meaningful Large-Scale Retinal Artery/Vein Segmentation},
-  author={},
-  booktitle={},
-  year={2026}
+```bibtex
+@InProceedings{PlaGon_Beyond_MICCAISAT2026,
+        author = { Plaza, Gonzalo AND Sanchez, Maria AND Serra-Castanera, Alicia AND Valls-Esteve, Arnau AND Mata Miquel, Christian AND Camara, Oscar AND Galdran, Adrian},
+        title = { { Beyond Dice: Clinically Meaningful Large-Scale Retinal Artery/Vein Segmentation } },
+        booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026 Workshops and Challenges},
+        year = {2026},
+        publisher = {Springer Nature Switzerland},
+        volume = {LNCS 17270},
+        month = {pending},
+        page = {pending}
 }
 ```
